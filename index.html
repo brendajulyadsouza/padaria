@@ -3,31 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Padaria Moderna | Transformacao Digital</title>
-  <meta name="description" content="Site institucional para modernizacao de uma padaria com delivery, pedidos digitais, sugestoes inteligentes e cadastro de clientes.">
+  <title>Padaria Delícia Artesanal | Paes, cafeteria e delivery</title>
+  <meta name="description" content="Padaria Delícia Artesanal: paes frescos, cafeteria, bolos, salgados, encomendas e delivery todos os dias.">
+  <link rel="icon" type="image/png" href="assets/logo-padaria-delicia-artesanal.png">
+  <link rel="apple-touch-icon" href="assets/logo-padaria-delicia-artesanal.png">
   <style>
     :root {
-      --ink: #221913;
-      --muted: #695b52;
+      --ink: #241914;
+      --muted: #6d5f58;
       --paper: #fffaf3;
-      --cream: #f5eadc;
-      --wheat: #d99b4a;
-      --caramel: #a85d2a;
-      --leaf: #4f7f62;
-      --berry: #9c3f52;
-      --line: rgba(34, 25, 19, 0.13);
-      --shadow: 0 20px 60px rgba(70, 40, 20, 0.18);
+      --surface: #ffffff;
+      --linen: #f4eadc;
+      --honey: #d5953e;
+      --rust: #9e4f2f;
+      --sage: #527b62;
+      --berry: #943d50;
+      --coffee: #34241c;
+      --line: rgba(36, 25, 20, 0.14);
+      --shadow: 0 22px 58px rgba(70, 42, 24, 0.18);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
 
@@ -41,61 +49,76 @@
       text-decoration: none;
     }
 
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.42);
-      background: rgba(255, 250, 243, 0.88);
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 250, 243, 0.9);
       backdrop-filter: blur(16px);
     }
 
     .nav {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
+      width: min(1180px, calc(100% - 32px));
       min-height: 72px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0;
+      font-weight: 850;
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
-      color: #fff;
       border-radius: 8px;
-      background: linear-gradient(135deg, var(--caramel), var(--wheat));
-      box-shadow: 0 10px 24px rgba(168, 93, 42, 0.28);
+      color: #fff;
+      background: #fff7ed;
+      box-shadow: 0 12px 24px rgba(158, 79, 47, 0.24);
+      overflow: hidden;
+      font-size: 0.78rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 650;
+      font-size: 0.94rem;
+      font-weight: 720;
     }
 
     .nav-links a:hover {
-      color: var(--caramel);
+      color: var(--rust);
     }
 
-    .nav-cta,
     .button {
-      display: inline-flex;
       min-height: 44px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
@@ -103,10 +126,23 @@
       border-radius: 8px;
       padding: 0 18px;
       color: #fff;
-      background: var(--leaf);
-      font-weight: 800;
-      box-shadow: 0 14px 26px rgba(79, 127, 98, 0.24);
+      background: var(--sage);
+      font-weight: 850;
+      box-shadow: 0 14px 28px rgba(82, 123, 98, 0.24);
       cursor: pointer;
+    }
+
+    .button.secondary {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: none;
+    }
+
+    .button.light {
+      color: var(--ink);
+      background: #fff;
+      box-shadow: none;
     }
 
     .hero {
@@ -117,7 +153,7 @@
       overflow: hidden;
       isolation: isolate;
       color: #fff;
-      background: #2a1b12;
+      background: var(--coffee);
     }
 
     .hero::before {
@@ -126,8 +162,8 @@
       inset: 0;
       z-index: -2;
       background:
-        linear-gradient(90deg, rgba(24, 13, 7, 0.86) 0%, rgba(24, 13, 7, 0.62) 42%, rgba(24, 13, 7, 0.2) 100%),
-        url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1800&q=80") center/cover;
+        linear-gradient(90deg, rgba(24, 13, 7, 0.88), rgba(24, 13, 7, 0.62) 44%, rgba(24, 13, 7, 0.18)),
+        url("https://images.unsplash.com/photo-1555507036-ab794f4afe5d?auto=format&fit=crop&w=1800&q=82") center/cover;
       transform: scale(1.02);
     }
 
@@ -137,157 +173,115 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 24%;
       z-index: -1;
-      background: linear-gradient(0deg, rgba(34, 25, 19, 0.84), transparent);
+      height: 22%;
+      background: linear-gradient(0deg, rgba(36, 25, 20, 0.88), transparent);
     }
 
     .hero-inner {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 80px 0 48px;
+      padding: 88px 0 42px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      gap: 42px;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 44px;
       align-items: end;
     }
 
     .eyebrow {
       margin: 0 0 14px;
-      color: #ffe0b3;
+      color: #ffe0ac;
       font-size: 0.82rem;
-      font-weight: 850;
+      font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
     h1 {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0;
-      font-size: clamp(2.75rem, 8vw, 6.6rem);
+      font-size: clamp(3rem, 8vw, 6.9rem);
       line-height: 0.94;
       letter-spacing: 0;
     }
 
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      line-height: 1.2;
+      font-size: 1.15rem;
+    }
+
     .hero-copy {
-      max-width: 660px;
+      max-width: 680px;
       margin: 22px 0 30px;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.87);
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
     }
 
-    .button.secondary {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: none;
-    }
-
-    .live-panel {
+    .hero-card {
       border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 8px;
-      background: rgba(255, 250, 243, 0.92);
-      color: var(--ink);
-      box-shadow: var(--shadow);
       overflow: hidden;
+      color: var(--ink);
+      background: rgba(255, 250, 243, 0.94);
+      box-shadow: var(--shadow);
     }
 
-    .panel-top {
+    .hero-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-card-body {
+      padding: 18px;
+    }
+
+    .hero-card-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .panel-top strong {
-      font-size: 1rem;
-    }
-
-    .status {
-      color: #fff;
-      border-radius: 999px;
-      background: var(--leaf);
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 850;
-    }
-
-    .order-list {
-      display: grid;
-      gap: 12px;
-      padding: 18px;
-    }
-
-    .order {
-      display: grid;
-      grid-template-columns: 42px 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    .order-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      background: #f7e6cf;
-      color: var(--caramel);
-      font-size: 1.28rem;
-    }
-
-    .order p {
-      margin: 0;
+      margin-top: 14px;
       color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .order strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .order-price {
-      color: var(--leaf);
-      font-weight: 850;
-      white-space: nowrap;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
     section {
-      padding: 86px 0;
+      padding: 84px 0;
     }
 
     .wrap {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
     }
 
     .section-head {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.55fr);
+      grid-template-columns: minmax(0, 0.92fr) minmax(260px, 0.52fr);
       gap: 28px;
       align-items: end;
       margin-bottom: 34px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      line-height: 1.04;
-      letter-spacing: 0;
     }
 
     .section-head p,
@@ -297,280 +291,371 @@
       font-size: 1.04rem;
     }
 
-    .objective-band {
-      background: var(--cream);
+    .quick-band {
+      padding: 24px 0;
+      background: var(--linen);
+      border-bottom: 1px solid var(--line);
     }
 
-    .objectives {
+    .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
-    .objective,
-    .solution,
-    .result-card,
-    .client-box {
+    .quick-item {
+      min-height: 92px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.76);
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.68);
     }
 
-    .objective {
-      min-height: 158px;
-      padding: 22px;
+    .quick-item strong {
+      font-size: 1rem;
     }
 
-    .number {
-      display: inline-grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      margin-bottom: 22px;
-      border-radius: 8px;
-      color: #fff;
-      background: var(--caramel);
-      font-weight: 850;
-    }
-
-    .objective h3,
-    .solution h3,
-    .result-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      line-height: 1.2;
-    }
-
-    .objective p,
-    .solution p,
-    .result-card p,
-    .client-box p {
-      margin: 0;
+    .quick-item span {
       color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .solutions-grid {
+    .products {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
-    .solution {
-      min-height: 272px;
-      display: grid;
-      grid-template-columns: 1fr 190px;
-      gap: 20px;
-      padding: 24px;
+    .product {
+      border: 1px solid var(--line);
+      border-radius: 8px;
       overflow: hidden;
-      background: #fff;
+      background: var(--surface);
+      box-shadow: 0 14px 38px rgba(70, 42, 24, 0.08);
     }
 
-    .solution:nth-child(2) {
-      background: #f9f1e7;
+    .product img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
     }
 
-    .solution:nth-child(3) {
-      grid-column: span 2;
-      grid-template-columns: 1fr 340px;
-      background: #eef6ef;
+    .product-body {
+      padding: 18px;
     }
 
-    .solution-tag {
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--sage);
+      font-weight: 900;
+    }
+
+    .pill {
       display: inline-flex;
       width: fit-content;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       border-radius: 999px;
       padding: 6px 10px;
       color: #fff;
       background: var(--berry);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 850;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
 
-    .solution ul {
-      margin: 18px 0 0;
-      padding: 0;
-      display: grid;
-      gap: 9px;
-      list-style: none;
+    .popular-band {
+      margin-top: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(82, 123, 98, 0.1), rgba(213, 149, 62, 0.12)),
+        #fff;
+    }
+
+    .popular-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .popular-head p {
+      max-width: 520px;
+      margin: 6px 0 0;
       color: var(--muted);
     }
 
-    .solution li {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .solution li::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      flex: 0 0 8px;
-      margin-top: 8px;
-      border-radius: 50%;
-      background: var(--leaf);
-    }
-
-    .phone {
-      align-self: end;
-      min-height: 230px;
-      border: 8px solid #211813;
-      border-radius: 28px;
-      padding: 12px;
-      background: #fffaf3;
-      box-shadow: 0 22px 36px rgba(35, 20, 12, 0.2);
-      transform: rotate(2deg);
-    }
-
-    .phone-line {
-      height: 12px;
-      margin-bottom: 10px;
-      border-radius: 999px;
-      background: #ead7c3;
-    }
-
-    .phone-tile {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #f4eadf;
-      font-size: 0.8rem;
-      font-weight: 750;
-    }
-
-    .chart {
-      align-self: stretch;
+    .popular-list {
       display: grid;
-      align-items: end;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
-      padding-top: 28px;
+      counter-reset: popular;
     }
 
-    .bar {
-      min-height: 90px;
-      border-radius: 8px 8px 0 0;
-      background: linear-gradient(180deg, var(--leaf), #b6d1a8);
+    .popular-item {
+      position: relative;
+      min-height: 142px;
+      display: grid;
+      align-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: rgba(255, 250, 243, 0.86);
     }
 
-    .bar:nth-child(1) { height: 45%; }
-    .bar:nth-child(2) { height: 74%; }
-    .bar:nth-child(3) { height: 58%; }
-    .bar:nth-child(4) { height: 92%; background: linear-gradient(180deg, var(--caramel), var(--wheat)); }
-    .bar:nth-child(5) { height: 66%; }
-
-    .client-section {
-      background: #2b211b;
+    .popular-item::before {
+      counter-increment: popular;
+      content: "0" counter(popular);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
       color: #fff;
+      background: var(--rust);
+      font-weight: 900;
     }
 
-    .client-section .section-head p {
+    .popular-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .about-band {
+      color: #fff;
+      background: var(--coffee);
+    }
+
+    .about-band .section-head p {
       color: rgba(255, 255, 255, 0.72);
     }
 
-    .client-layout {
+    .about-layout {
       display: grid;
-      grid-template-columns: 0.75fr 1fr;
-      gap: 24px;
+      grid-template-columns: 0.85fr 1fr;
+      gap: 26px;
       align-items: stretch;
     }
 
-    .client-photo {
-      min-height: 420px;
+    .about-photo {
+      min-height: 470px;
       border-radius: 8px;
       background:
-        linear-gradient(180deg, rgba(43, 33, 27, 0.08), rgba(43, 33, 27, 0.2)),
-        url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80") center/cover;
+        linear-gradient(180deg, rgba(52, 36, 28, 0.08), rgba(52, 36, 28, 0.18)),
+        url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=82") center/cover;
     }
 
-    .client-box {
-      padding: 28px;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .client-box p {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .form-preview {
-      margin-top: 22px;
+    .about-content {
       display: grid;
-      gap: 12px;
-    }
-
-    .field {
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-radius: 8px;
-      padding: 0 16px;
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .field span {
-      color: rgba(255, 255, 255, 0.52);
-      font-size: 0.86rem;
-      white-space: nowrap;
-    }
-
-    .results {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
     }
 
-    .result-card {
-      padding: 20px;
-      background: #fff;
+    .about-box {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .result-icon {
-      width: 44px;
-      height: 44px;
+    .about-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .services-band {
+      background: var(--linen);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 190px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
       margin-bottom: 18px;
       border-radius: 8px;
-      background: #eef6ef;
-      color: var(--leaf);
-      font-size: 1.35rem;
+      color: #fff;
+      background: var(--rust);
+      font-weight: 900;
+    }
+
+    .service p,
+    .product p,
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 22px;
+      margin-top: 26px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      padding: 0 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-item p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .menu-price {
+      color: var(--rust);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .contact-band {
+      background: #fff;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .contact-form {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 14px 38px rgba(70, 42, 24, 0.08);
+    }
+
+    .contact-card {
+      padding: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .info-list div {
+      display: grid;
+      gap: 2px;
+    }
+
+    .info-list span {
+      color: var(--muted);
+    }
+
+    .contact-form {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-weight: 760;
+      font-size: 0.92rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 13px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(82, 123, 98, 0.14);
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .map {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      background:
+        linear-gradient(135deg, rgba(36, 25, 20, 0.84), rgba(82, 123, 98, 0.62)),
+        url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=82") center/cover;
+      text-align: center;
+      padding: 20px;
+      font-weight: 850;
     }
 
     .cta {
       padding: 58px 0 74px;
-      background: var(--cream);
+      background: var(--linen);
     }
 
     .cta-inner {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px;
+      gap: 22px;
       align-items: center;
-      padding: 34px;
       border-radius: 8px;
+      padding: 34px;
       color: #fff;
-      background: linear-gradient(135deg, #221913, #5a3725);
+      background: linear-gradient(135deg, #241914, #5b3826);
       box-shadow: var(--shadow);
     }
 
-    .cta h2 {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-    }
-
     .cta p {
-      max-width: 700px;
+      max-width: 740px;
       margin: 10px 0 0;
       color: rgba(255, 255, 255, 0.76);
     }
@@ -582,7 +667,7 @@
     }
 
     .footer-row {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -591,48 +676,56 @@
       font-size: 0.92rem;
     }
 
-    @media (max-width: 920px) {
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: #1f8f4d;
+      box-shadow: 0 18px 36px rgba(31, 143, 77, 0.28);
+      font-weight: 900;
+    }
+
+    @media (max-width: 980px) {
       .nav-links {
         display: none;
       }
 
       .hero-inner,
       .section-head,
-      .client-layout,
+      .about-layout,
+      .contact-layout,
       .cta-inner {
         grid-template-columns: 1fr;
       }
 
-      .live-panel {
+      .hero-card {
         max-width: 440px;
       }
 
-      .objectives,
-      .results {
+      .quick-grid,
+      .services,
+      .popular-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .solutions-grid,
-      .solution,
-      .solution:nth-child(3) {
-        grid-template-columns: 1fr;
-      }
-
-      .solution:nth-child(3) {
-        grid-column: auto;
-      }
-
-      .chart {
-        min-height: 220px;
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       .nav {
         min-height: 64px;
       }
 
-      .nav-cta {
+      .nav .button {
         display: none;
       }
 
@@ -641,13 +734,10 @@
       }
 
       .hero-inner {
-        padding: 74px 0 36px;
+        padding: 72px 0 34px;
       }
 
-      .hero-actions {
-        align-items: stretch;
-      }
-
+      .hero-actions,
       .button {
         width: 100%;
       }
@@ -656,24 +746,28 @@
         padding: 62px 0;
       }
 
-      .objectives,
-      .results {
+      .quick-grid,
+      .products,
+      .services,
+      .popular-list,
+      .menu-list,
+      .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .solution {
-        padding: 20px;
+      .about-photo {
+        min-height: 300px;
       }
 
-      .client-photo {
-        min-height: 280px;
+      .menu-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
       }
 
-      .field {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        padding: 12px 14px;
+      .cta-inner,
+      .contact-card,
+      .contact-form {
+        padding: 22px;
       }
     }
   </style>
@@ -681,225 +775,313 @@
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Navegacao principal">
-      <a class="brand" href="#inicio" aria-label="Padaria Moderna">
-        <span class="brand-mark" aria-hidden="true">PM</span>
-        <span>Padaria Moderna</span>
+      <a class="brand" href="#inicio" aria-label="Padaria Delícia Artesanal">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/logo-padaria-delicia-artesanal.png" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span hidden>PDA</span>
+        </span>
+        <span>Padaria Delícia Artesanal</span>
       </a>
-      <div class="nav-links" aria-label="Secoes">
-        <a href="#objetivos">Objetivos</a>
-        <a href="#solucoes">Solucoes</a>
-        <a href="#clientes">Clientes</a>
-        <a href="#resultados">Resultados</a>
+      <div class="nav-links" aria-label="Secoes do site">
+        <a href="#cardapio">Cardapio</a>
+        <a href="#mais-pedidos">Mais pedidos</a>
+        <a href="#servicos">Servicos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a href="garcons.html">Garcons</a>
       </div>
-      <a class="nav-cta" href="#solucoes">Ver plano</a>
+      <a class="button" href="https://wa.me/554791264858?text=Ola%2C%20quero%20fazer%20um%20pedido%20na%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener">Pedir agora</a>
     </nav>
   </header>
 
   <main id="inicio">
-    <section class="hero" aria-label="Padaria digital">
+    <section class="hero" aria-label="Padaria Delícia Artesanal">
       <div class="hero-inner">
         <div>
-          <p class="eyebrow">Modernizacao para vender melhor</p>
-          <h1>Padaria mais digital, eficiente e proxima do cliente.</h1>
+          <p class="eyebrow">Aberto todos os dias das 6h as 21h</p>
+          <h1>Padaria Delícia Artesanal</h1>
           <p class="hero-copy">
-            Um plano para unir delivery, pedidos digitais, cadastro de clientes e inteligencia de producao em uma operacao mais organizada.
+            Paes frescos de fornada, cafeteria completa, bolos caseiros, salgados, encomendas e delivery para deixar o dia mais gostoso.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#solucoes">Conhecer solucoes</a>
-            <a class="button secondary" href="#resultados">Resultados esperados</a>
+            <a class="button" href="https://wa.me/554791264858?text=Ola%2C%20quero%20fazer%20um%20pedido%20na%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener">Fazer pedido</a>
+            <a class="button secondary" href="#cardapio">Ver cardapio</a>
           </div>
         </div>
 
-        <aside class="live-panel" aria-label="Previa de pedidos digitais">
-          <div class="panel-top">
-            <strong>Pedidos de hoje</strong>
-            <span class="status">Ao vivo</span>
-          </div>
-          <div class="order-list">
-            <div class="order">
-              <span class="order-icon" aria-hidden="true">01</span>
-              <div>
-                <strong>Combo cafe da manha</strong>
-                <p>Delivery - 18 min</p>
-              </div>
-              <span class="order-price">R$ 32</span>
-            </div>
-            <div class="order">
-              <span class="order-icon" aria-hidden="true">02</span>
-              <div>
-                <strong>Pao frances + frios</strong>
-                <p>Balcao - pronto</p>
-              </div>
-              <span class="order-price">R$ 24</span>
-            </div>
-            <div class="order">
-              <span class="order-icon" aria-hidden="true">03</span>
-              <div>
-                <strong>Mesa 4: cappuccino</strong>
-                <p>Tablet - em preparo</p>
-              </div>
-              <span class="order-price">R$ 19</span>
+        <aside class="hero-card" aria-label="Produto em destaque">
+          <img src="assets/combo-cafe.png" alt="Combo cafe da manha com pao frances, cafe, suco e bolo">
+          <div class="hero-card-body">
+            <span class="pill">Destaque do dia</span>
+            <h3>Combo cafe da manha</h3>
+            <p>Pao frances, frios, bolo simples, suco natural e cafe coado.</p>
+            <div class="hero-card-row">
+              <span>Retirada ou delivery</span>
+              <strong>A partir de R$ 32</strong>
             </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="objective-band" id="objetivos">
+    <section class="quick-band" aria-label="Informacoes rapidas">
+      <div class="wrap quick-grid">
+        <div class="quick-item">
+          <strong>Delivery proprio</strong>
+          <span>Pedidos por WhatsApp e retirada no balcao.</span>
+        </div>
+        <div class="quick-item">
+          <strong>Encomendas</strong>
+          <span>Bolos, paes, salgados e kits para eventos.</span>
+        </div>
+        <div class="quick-item">
+          <strong>Fornada diaria</strong>
+          <span>Paes saindo quentinhos de manha e a tarde.</span>
+        </div>
+        <div class="quick-item">
+          <strong>Endereco</strong>
+          <span>R. 216, 155 - Sala 02 - Meia Praia, Itapema.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
       <div class="wrap">
         <div class="section-head">
-          <h2>Objetivos da transformacao</h2>
-          <p>Modernizar a padaria para aumentar vendas, reduzir desperdicios, melhorar o atendimento e entender melhor o comportamento dos clientes.</p>
+          <h2>Cardapio da casa</h2>
+          <p>Uma selecao enxuta para o cliente escolher rapido, com os itens mais pedidos da padaria.</p>
         </div>
-        <div class="objectives">
-          <article class="objective">
-            <span class="number">1</span>
-            <h3>Aumentar vendas</h3>
-            <p>Facilitar compras pelo delivery, balcão e mesas com pedidos mais rapidos.</p>
+
+        <div class="products">
+          <article class="product">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A3o_franc%C3%AAs_carioca.jpg?width=900" alt="Paes franceses de padaria">
+            <div class="product-body">
+              <span class="pill">Fornada</span>
+              <h3>Pao frances</h3>
+              <p>Crocante por fora, macio por dentro e assado varias vezes ao dia.</p>
+              <div class="product-meta"><span>Unidade</span><strong>R$ 0,90</strong></div>
+            </div>
           </article>
-          <article class="objective">
-            <span class="number">2</span>
-            <h3>Reduzir desperdicios</h3>
-            <p>Produzir com base nos itens mais pedidos e nos horarios de maior procura.</p>
+
+          <article class="product">
+            <img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=900&q=82" alt="Croissants frescos">
+            <div class="product-body">
+              <span class="pill">Cafeteria</span>
+              <h3>Croissant recheado</h3>
+              <p>Massa folhada com recheios doces ou salgados para acompanhar o cafe.</p>
+              <div class="product-meta"><span>Unidade</span><strong>R$ 12,90</strong></div>
+            </div>
           </article>
-          <article class="objective">
-            <span class="number">3</span>
-            <h3>Atender melhor</h3>
-            <p>Organizar pedidos em uma tela unica, diminuindo erros e filas.</p>
+
+          <article class="product">
+            <img src="assets/bolo-chocolate.png" alt="Bolo de chocolate caseiro com cobertura">
+            <div class="product-body">
+              <span class="pill">Caseiro</span>
+              <h3>Bolo do dia</h3>
+              <p>Sabores de cenoura, fuba, laranja, chocolate e milho conforme a fornada.</p>
+              <div class="product-meta"><span>Fatia</span><strong>R$ 8,90</strong></div>
+            </div>
           </article>
-          <article class="objective">
-            <span class="number">4</span>
-            <h3>Conhecer o cliente</h3>
-            <p>Registrar nome, telefone e preferencias para ofertas mais certeiras.</p>
+
+          <article class="product">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A3o_de_queijo_2.jpg?width=900" alt="Porcao de paes de queijo">
+            <div class="product-body">
+              <span class="pill">Quentinho</span>
+              <h3>Pao de queijo</h3>
+              <p>Casquinha dourada, massa macia e sabor de queijo na medida certa.</p>
+              <div class="product-meta"><span>Unidade</span><strong>R$ 5,50</strong></div>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Coxinha_de_Frango_com_Catupiry.jpg?width=900" alt="Coxinhas de frango com catupiry">
+            <div class="product-body">
+              <span class="pill">Salgados</span>
+              <h3>Coxinha de frango</h3>
+              <p>Recheio cremoso, massa leve e empanado crocante para lanche rapido.</p>
+              <div class="product-meta"><span>Unidade</span><strong>R$ 9,90</strong></div>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cappuccino%20.jpg?width=900" alt="Xicara de cappuccino cremoso">
+            <div class="product-body">
+              <span class="pill">Cafe</span>
+              <h3>Cappuccino cremoso</h3>
+              <p>Cafe, leite vaporizado e finalizacao cremosa para acompanhar doces e paes.</p>
+              <div class="product-meta"><span>Copo</span><strong>R$ 11,90</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="popular-band" id="mais-pedidos">
+          <div class="popular-head">
+            <div>
+              <h3>Mais pedidos</h3>
+              <p>Os itens que mais saem no balcao, no delivery e nas encomendas da padaria.</p>
+            </div>
+            <a class="button" href="https://wa.me/554791264858?text=Ola%2C%20quero%20pedir%20um%20dos%20mais%20vendidos%20da%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener">Pedir um item</a>
+          </div>
+          <div class="popular-list" aria-label="Lista de produtos mais pedidos">
+            <article class="popular-item">
+              <div><strong>Combo cafe da manha</strong><br><span>Pao, frios, bolo, cafe e suco.</span></div>
+              <strong>R$ 32,00</strong>
+            </article>
+            <article class="popular-item">
+              <div><strong>Pao frances</strong><br><span>Fornada de manha e a tarde.</span></div>
+              <strong>R$ 0,90</strong>
+            </article>
+            <article class="popular-item">
+              <div><strong>Pao de queijo</strong><br><span>Assado na hora.</span></div>
+              <strong>R$ 5,50</strong>
+            </article>
+            <article class="popular-item">
+              <div><strong>Coxinha de frango</strong><br><span>Lanche rapido e crocante.</span></div>
+              <strong>R$ 9,90</strong>
+            </article>
+            <article class="popular-item">
+              <div><strong>Bolo do dia</strong><br><span>Cenoura, fuba, laranja ou chocolate.</span></div>
+              <strong>R$ 8,90</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-list" aria-label="Lista de produtos">
+          <div class="menu-item">
+            <div><strong>Combo cafe da manha</strong><p>Pao, frios, bolo simples, cafe e suco.</p></div>
+            <span class="menu-price">R$ 32,00</span>
+          </div>
+          <div class="menu-item">
+            <div><strong>Pao de queijo</strong><p>Tradicional, assado na hora.</p></div>
+            <span class="menu-price">R$ 5,50</span>
+          </div>
+          <div class="menu-item">
+            <div><strong>Cappuccino cremoso</strong><p>Com canela, chocolate ou leite vegetal.</p></div>
+            <span class="menu-price">R$ 11,90</span>
+          </div>
+          <div class="menu-item">
+            <div><strong>Salgado assado</strong><p>Frango, carne, queijo ou palmito.</p></div>
+            <span class="menu-price">R$ 9,90</span>
+          </div>
+          <div class="menu-item">
+            <div><strong>Bolo para encomenda</strong><p>Sabores personalizados sob consulta.</p></div>
+            <span class="menu-price">Sob consulta</span>
+          </div>
+          <div class="menu-item">
+            <div><strong>Kit lanche corporativo</strong><p>Sanduiches, sucos, doces e salgados.</p></div>
+            <span class="menu-price">Sob consulta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-band" id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Servicos para o dia a dia</h2>
+          <p>Atendimento presencial e digital para clientes avulsos, familias, empresas e eventos.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <span class="service-icon">01</span>
+            <h3>Delivery e retirada</h3>
+            <p>Peca pelo WhatsApp, combine o horario e receba em casa ou retire no balcao.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon">02</span>
+            <h3>Encomendas</h3>
+            <p>Bolos, tortas, paes especiais e salgados para aniversarios, reunioes e confraternizacoes.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon">03</span>
+            <h3>Cafeteria</h3>
+            <p>Espresso, cafe coado, cappuccino, sucos e lanches para consumir no local.</p>
+          </article>
+          <article class="service">
+            <span class="service-icon">04</span>
+            <h3>Empresas</h3>
+            <p>Kits de cafe, coffee break e entregas programadas para escritorios e lojas.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="solucoes">
+    <section class="about-band" id="sobre">
       <div class="wrap">
         <div class="section-head">
-          <h2>Solucoes digitais para a padaria</h2>
-          <p>Sistemas simples no dia a dia, mas capazes de dar controle para quem vende, atende e produz.</p>
+          <h2>Tradicao com atendimento moderno</h2>
+          <p>A Padaria Delícia Artesanal une receita bem feita, atendimento proximo e canais digitais para facilitar a rotina dos clientes.</p>
         </div>
-
-        <div class="solutions-grid">
-          <article class="solution">
-            <div>
-              <span class="solution-tag">Delivery</span>
-              <h3>APP e site de delivery</h3>
-              <p>Canal proprio para o cliente comprar paes, bolos, salgados e combos sem depender somente do atendimento presencial.</p>
-              <ul>
-                <li>Cardapio online com fotos e precos</li>
-                <li>Pedido para retirada ou entrega</li>
-                <li>Promocoes por horario e produto</li>
-              </ul>
-            </div>
-            <div class="phone" aria-label="Previa de aplicativo de delivery">
-              <div class="phone-line"></div>
-              <div class="phone-line" style="width: 68%;"></div>
-              <div class="phone-tile"><span>Pao frances</span><strong>+12</strong></div>
-              <div class="phone-tile"><span>Bolo caseiro</span><strong>+6</strong></div>
-              <div class="phone-tile"><span>Cafe combo</span><strong>+9</strong></div>
-            </div>
-          </article>
-
-          <article class="solution">
-            <div>
-              <span class="solution-tag">Pedidos</span>
-              <h3>Sistema de pedido digital</h3>
-              <p>Substitui o caderninho por um sistema integrado para pedidos do iFood, balcão, tablet e atendimento nas mesas.</p>
-              <ul>
-                <li>Pedidos em uma fila organizada</li>
-                <li>Status de preparo visivel para a equipe</li>
-                <li>Historico para conferencia e relatorios</li>
-              </ul>
-            </div>
-            <div class="phone" aria-label="Previa de pedidos no tablet">
-              <div class="phone-line"></div>
-              <div class="phone-tile"><span>iFood</span><strong>8</strong></div>
-              <div class="phone-tile"><span>Balcao</span><strong>14</strong></div>
-              <div class="phone-tile"><span>Mesas</span><strong>5</strong></div>
-            </div>
-          </article>
-
-          <article class="solution">
-            <div>
-              <span class="solution-tag">Inteligencia</span>
-              <h3>Sugestao inteligente de produtos</h3>
-              <p>O sistema analisa os pedidos mais frequentes e sugere novos itens, receitas e quantidades de producao para cada periodo.</p>
-              <ul>
-                <li>Indica o que produzir mais em dias de alta demanda</li>
-                <li>Ajuda a criar combos com produtos que combinam</li>
-                <li>Mostra tendencias de consumo por horario</li>
-              </ul>
-            </div>
-            <div class="chart" aria-label="Grafico de itens mais vendidos">
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-            </div>
-          </article>
+        <div class="about-layout">
+          <div class="about-photo" role="img" aria-label="Atendimento em uma padaria aconchegante"></div>
+          <div class="about-content">
+            <article class="about-box">
+              <h3>Produtos feitos todos os dias</h3>
+              <p>Trabalhamos com fornadas frescas, ingredientes selecionados e uma vitrine pensada para cafe da manha, almoco rapido e lanche da tarde.</p>
+            </article>
+            <article class="about-box">
+              <h3>Pedido mais simples</h3>
+              <p>O cliente pode comprar no balcao, pedir por WhatsApp, encomendar para eventos ou retirar no horario combinado.</p>
+            </article>
+            <article class="about-box">
+              <h3>Pedidos das mesas</h3>
+              <p>Os garcons podem registrar pedidos por mesa em uma tela propria, com itens do cardapio, observacoes e total automatico.</p>
+              <p style="margin-top: 12px;"><a class="button light" href="garcons.html">Abrir area dos garcons</a></p>
+            </article>
+            <article class="about-box">
+              <h3>Relacionamento com clientes</h3>
+              <p>Guardamos preferencias de compra para sugerir produtos, avisar sobre novidades e preparar encomendas com mais agilidade.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="client-section" id="clientes">
+    <section class="contact-band" id="contato">
       <div class="wrap">
         <div class="section-head">
-          <h2>Cadastro de clientes com preferencias</h2>
-          <p>Com dados simples, a padaria consegue personalizar ofertas e lembrar o que cada cliente costuma comprar.</p>
+          <h2>Fale com a padaria</h2>
+          <p>Use o WhatsApp para pedidos rapidos ou envie uma mensagem para encomendas, eventos e atendimento empresarial.</p>
         </div>
-        <div class="client-layout">
-          <div class="client-photo" role="img" aria-label="Atendimento em cafeteria e padaria"></div>
-          <article class="client-box">
-            <h3>Informacoes guardadas no cadastro</h3>
-            <p>O cadastro ajuda a equipe a atender melhor, recuperar clientes e enviar novidades relevantes sem perder o toque humano da padaria.</p>
-            <div class="form-preview" aria-label="Campos do cadastro de clientes">
-              <div class="field">Nome do cliente <span>Maria Oliveira</span></div>
-              <div class="field">Telefone <span>(11) 99999-0000</span></div>
-              <div class="field">Preferencias <span>Pao integral, cafe, bolo simples</span></div>
-              <div class="field">Ultimo pedido <span>Combo cafe da manha</span></div>
+        <div class="contact-layout">
+          <article class="contact-card">
+            <h3>Informacoes</h3>
+            <p>Substitua os dados abaixo pelos dados reais da empresa antes de publicar.</p>
+            <div class="info-list">
+              <div><strong>WhatsApp</strong><span>(47) 9126-4858</span></div>
+              <div><strong>Telefone</strong><span>(47) 9126-4858</span></div>
+              <div><strong>Horario</strong><span>Segunda a domingo, das 6h as 21h</span></div>
+              <div><strong>Endereco</strong><span>R. 216, 155 - Sala 02 - Meia Praia, Itapema - SC, 88220-000</span></div>
             </div>
+            <a class="button" href="https://wa.me/554791264858?text=Ola%2C%20quero%20falar%20com%20a%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener">Chamar no WhatsApp</a>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="resultados">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Resultados esperados</h2>
-          <p>Com a operacao mais conectada, a padaria ganha previsibilidade, controle e uma experiencia de compra mais atual.</p>
-        </div>
-        <div class="results">
-          <article class="result-card">
-            <span class="result-icon" aria-hidden="true">-</span>
-            <h3>Menos desperdicio</h3>
-            <p>Producao ajustada ao consumo real dos clientes.</p>
-          </article>
-          <article class="result-card">
-            <span class="result-icon" aria-hidden="true">+</span>
-            <h3>Mais vendas</h3>
-            <p>Novos canais de compra e ofertas mais bem direcionadas.</p>
-          </article>
-          <article class="result-card">
-            <span class="result-icon" aria-hidden="true">#</span>
-            <h3>Controle de estoque</h3>
-            <p>Melhor acompanhamento dos produtos vendidos e produzidos.</p>
-          </article>
-          <article class="result-card">
-            <span class="result-icon" aria-hidden="true">*</span>
-            <h3>Clientes satisfeitos</h3>
-            <p>Atendimento mais rapido, organizado e personalizado.</p>
-          </article>
-          <article class="result-card">
-            <span class="result-icon" aria-hidden="true">></span>
-            <h3>Padaria adaptada</h3>
-            <p>Modelo alinhado ao novo comportamento do consumidor.</p>
-          </article>
+          <form class="contact-form" id="order-form">
+            <div class="form-grid">
+              <label>Nome
+                <input name="nome" type="text" autocomplete="name" required>
+              </label>
+              <label>Telefone
+                <input name="telefone" type="tel" autocomplete="tel" required>
+              </label>
+              <label>Assunto
+                <select name="assunto" required>
+                  <option value="">Selecione</option>
+                  <option>Pedido</option>
+                  <option>Encomenda</option>
+                  <option>Evento</option>
+                  <option>Empresa</option>
+                </select>
+              </label>
+              <label>Data desejada
+                <input name="data" type="date">
+              </label>
+              <label class="full">Mensagem
+                <textarea name="mensagem" placeholder="Conte o que voce precisa"></textarea>
+              </label>
+            </div>
+            <button class="button" type="submit">Enviar mensagem</button>
+          </form>
         </div>
       </div>
     </section>
@@ -908,10 +1090,21 @@
       <div class="wrap">
         <div class="cta-inner">
           <div>
-            <h2>Uma padaria tradicional com gestao de futuro.</h2>
-            <p>O objetivo nao e trocar o atendimento humano por tecnologia, mas dar ferramentas para vender mais, errar menos e encantar o cliente.</p>
+            <h2>Seu cafe, sua encomenda e seu pao quentinho em poucos cliques.</h2>
+            <p>Atendimento no balcao, pedidos por WhatsApp, retirada programada e delivery para a regiao.</p>
           </div>
-          <a class="button" href="#inicio">Voltar ao topo</a>
+          <a class="button light" href="https://wa.me/554791264858?text=Ola%2C%20quero%20fazer%20um%20pedido%20na%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Localizacao" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="map">
+          <div>
+            <h2 style="font-size: clamp(1.8rem, 4vw, 2.8rem);">R. 216, 155 - Sala 02</h2>
+            <p style="margin: 8px 0 0; color: rgba(255,255,255,0.82);">Meia Praia, Itapema - SC, 88220-000</p>
+          </div>
         </div>
       </div>
     </section>
@@ -919,9 +1112,31 @@
 
   <footer>
     <div class="footer-row">
-      <span>Padaria Moderna</span>
-      <span>Delivery, pedidos digitais, inteligencia de producao e cadastro de clientes.</span>
+      <span>Padaria Delícia Artesanal</span>
+      <span>Paes, cafeteria, delivery, encomendas e eventos.</span>
     </div>
   </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/554791264858?text=Ola%2C%20quero%20fazer%20um%20pedido%20na%20Padaria%20Del%C3%ADcia%20Artesanal" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">WA</a>
+  <script>
+    const form = document.querySelector("#order-form");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const lines = [
+        "Ola, quero atendimento pela Padaria Delícia Artesanal.",
+        `Nome: ${data.get("nome") || ""}`,
+        `Telefone: ${data.get("telefone") || ""}`,
+        `Assunto: ${data.get("assunto") || ""}`,
+        `Data desejada: ${data.get("data") || "a combinar"}`,
+        `Mensagem: ${data.get("mensagem") || ""}`
+      ];
+
+      const message = encodeURIComponent(lines.join("\n"));
+      window.open(`https://wa.me/554791264858?text=${message}`, "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
