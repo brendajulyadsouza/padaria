@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padaria Moderna | Transformacao Digital</title>
+  <meta name="description" content="Site institucional para modernizacao de uma padaria com delivery, pedidos digitais, sugestoes inteligentes e cadastro de clientes.">
+  <style>
+    :root {
+      --ink: #221913;
+      --muted: #695b52;
+      --paper: #fffaf3;
+      --cream: #f5eadc;
+      --wheat: #d99b4a;
+      --caramel: #a85d2a;
+      --leaf: #4f7f62;
+      --berry: #9c3f52;
+      --line: rgba(34, 25, 19, 0.13);
+      --shadow: 0 20px 60px rgba(70, 40, 20, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 250, 243, 0.88);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--caramel), var(--wheat));
+      box-shadow: 0 10px 24px rgba(168, 93, 42, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--caramel);
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 18px;
+      color: #fff;
+      background: var(--leaf);
+      font-weight: 800;
+      box-shadow: 0 14px 26px rgba(79, 127, 98, 0.24);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 72px);
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      isolation: isolate;
+      color: #fff;
+      background: #2a1b12;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(24, 13, 7, 0.86) 0%, rgba(24, 13, 7, 0.62) 42%, rgba(24, 13, 7, 0.2) 100%),
+        url("https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1800&q=80") center/cover;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24%;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(34, 25, 19, 0.84), transparent);
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 80px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 42px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #ffe0b3;
+      font-size: 0.82rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.75rem, 8vw, 6.6rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      margin: 22px 0 30px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button.secondary {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: none;
+    }
+
+    .live-panel {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      background: rgba(255, 250, 243, 0.92);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-top strong {
+      font-size: 1rem;
+    }
+
+    .status {
+      color: #fff;
+      border-radius: 999px;
+      background: var(--leaf);
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 850;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .order {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .order-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f7e6cf;
+      color: var(--caramel);
+      font-size: 1.28rem;
+    }
+
+    .order p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .order strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .order-price {
+      color: var(--leaf);
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.55fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .wide-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .objective-band {
+      background: var(--cream);
+    }
+
+    .objectives {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .objective,
+    .solution,
+    .result-card,
+    .client-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .objective {
+      min-height: 158px;
+      padding: 22px;
+    }
+
+    .number {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--caramel);
+      font-weight: 850;
+    }
+
+    .objective h3,
+    .solution h3,
+    .result-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .objective p,
+    .solution p,
+    .result-card p,
+    .client-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .solution {
+      min-height: 272px;
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 20px;
+      padding: 24px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .solution:nth-child(2) {
+      background: #f9f1e7;
+    }
+
+    .solution:nth-child(3) {
+      grid-column: span 2;
+      grid-template-columns: 1fr 340px;
+      background: #eef6ef;
+    }
+
+    .solution-tag {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: #fff;
+      background: var(--berry);
+      font-size: 0.76rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .solution ul {
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .solution li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .solution li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--leaf);
+    }
+
+    .phone {
+      align-self: end;
+      min-height: 230px;
+      border: 8px solid #211813;
+      border-radius: 28px;
+      padding: 12px;
+      background: #fffaf3;
+      box-shadow: 0 22px 36px rgba(35, 20, 12, 0.2);
+      transform: rotate(2deg);
+    }
+
+    .phone-line {
+      height: 12px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: #ead7c3;
+    }
+
+    .phone-tile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f4eadf;
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .chart {
+      align-self: stretch;
+      display: grid;
+      align-items: end;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding-top: 28px;
+    }
+
+    .bar {
+      min-height: 90px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, var(--leaf), #b6d1a8);
+    }
+
+    .bar:nth-child(1) { height: 45%; }
+    .bar:nth-child(2) { height: 74%; }
+    .bar:nth-child(3) { height: 58%; }
+    .bar:nth-child(4) { height: 92%; background: linear-gradient(180deg, var(--caramel), var(--wheat)); }
+    .bar:nth-child(5) { height: 66%; }
+
+    .client-section {
+      background: #2b211b;
+      color: #fff;
+    }
+
+    .client-section .section-head p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .client-layout {
+      display: grid;
+      grid-template-columns: 0.75fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .client-photo {
+      min-height: 420px;
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(43, 33, 27, 0.08), rgba(43, 33, 27, 0.2)),
+        url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80") center/cover;
+    }
+
+    .client-box {
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .client-box p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .form-preview {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 8px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .field span {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .result-card {
+      padding: 20px;
+      background: #fff;
+    }
+
+    .result-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      background: #eef6ef;
+      color: var(--leaf);
+      font-size: 1.35rem;
+    }
+
+    .cta {
+      padding: 58px 0 74px;
+      background: var(--cream);
+    }
+
+    .cta-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #221913, #5a3725);
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: 10px 0 0;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      background: var(--paper);
+    }
+
+    .footer-row {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .section-head,
+      .client-layout,
+      .cta-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .live-panel {
+        max-width: 440px;
+      }
+
+      .objectives,
+      .results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .solutions-grid,
+      .solution,
+      .solution:nth-child(3) {
+        grid-template-columns: 1fr;
+      }
+
+      .solution:nth-child(3) {
+        grid-column: auto;
+      }
+
+      .chart {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        padding: 74px 0 36px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .objectives,
+      .results {
+        grid-template-columns: 1fr;
+      }
+
+      .solution {
+        padding: 20px;
+      }
+
+      .client-photo {
+        min-height: 280px;
+      }
+
+      .field {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegacao principal">
+      <a class="brand" href="#inicio" aria-label="Padaria Moderna">
+        <span class="brand-mark" aria-hidden="true">PM</span>
+        <span>Padaria Moderna</span>
+      </a>
+      <div class="nav-links" aria-label="Secoes">
+        <a href="#objetivos">Objetivos</a>
+        <a href="#solucoes">Solucoes</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#resultados">Resultados</a>
+      </div>
+      <a class="nav-cta" href="#solucoes">Ver plano</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-label="Padaria digital">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Modernizacao para vender melhor</p>
+          <h1>Padaria mais digital, eficiente e proxima do cliente.</h1>
+          <p class="hero-copy">
+            Um plano para unir delivery, pedidos digitais, cadastro de clientes e inteligencia de producao em uma operacao mais organizada.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#solucoes">Conhecer solucoes</a>
+            <a class="button secondary" href="#resultados">Resultados esperados</a>
+          </div>
+        </div>
+
+        <aside class="live-panel" aria-label="Previa de pedidos digitais">
+          <div class="panel-top">
+            <strong>Pedidos de hoje</strong>
+            <span class="status">Ao vivo</span>
+          </div>
+          <div class="order-list">
+            <div class="order">
+              <span class="order-icon" aria-hidden="true">01</span>
+              <div>
+                <strong>Combo cafe da manha</strong>
+                <p>Delivery - 18 min</p>
+              </div>
+              <span class="order-price">R$ 32</span>
+            </div>
+            <div class="order">
+              <span class="order-icon" aria-hidden="true">02</span>
+              <div>
+                <strong>Pao frances + frios</strong>
+                <p>Balcao - pronto</p>
+              </div>
+              <span class="order-price">R$ 24</span>
+            </div>
+            <div class="order">
+              <span class="order-icon" aria-hidden="true">03</span>
+              <div>
+                <strong>Mesa 4: cappuccino</strong>
+                <p>Tablet - em preparo</p>
+              </div>
+              <span class="order-price">R$ 19</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="objective-band" id="objetivos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Objetivos da transformacao</h2>
+          <p>Modernizar a padaria para aumentar vendas, reduzir desperdicios, melhorar o atendimento e entender melhor o comportamento dos clientes.</p>
+        </div>
+        <div class="objectives">
+          <article class="objective">
+            <span class="number">1</span>
+            <h3>Aumentar vendas</h3>
+            <p>Facilitar compras pelo delivery, balcão e mesas com pedidos mais rapidos.</p>
+          </article>
+          <article class="objective">
+            <span class="number">2</span>
+            <h3>Reduzir desperdicios</h3>
+            <p>Produzir com base nos itens mais pedidos e nos horarios de maior procura.</p>
+          </article>
+          <article class="objective">
+            <span class="number">3</span>
+            <h3>Atender melhor</h3>
+            <p>Organizar pedidos em uma tela unica, diminuindo erros e filas.</p>
+          </article>
+          <article class="objective">
+            <span class="number">4</span>
+            <h3>Conhecer o cliente</h3>
+            <p>Registrar nome, telefone e preferencias para ofertas mais certeiras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Solucoes digitais para a padaria</h2>
+          <p>Sistemas simples no dia a dia, mas capazes de dar controle para quem vende, atende e produz.</p>
+        </div>
+
+        <div class="solutions-grid">
+          <article class="solution">
+            <div>
+              <span class="solution-tag">Delivery</span>
+              <h3>APP e site de delivery</h3>
+              <p>Canal proprio para o cliente comprar paes, bolos, salgados e combos sem depender somente do atendimento presencial.</p>
+              <ul>
+                <li>Cardapio online com fotos e precos</li>
+                <li>Pedido para retirada ou entrega</li>
+                <li>Promocoes por horario e produto</li>
+              </ul>
+            </div>
+            <div class="phone" aria-label="Previa de aplicativo de delivery">
+              <div class="phone-line"></div>
+              <div class="phone-line" style="width: 68%;"></div>
+              <div class="phone-tile"><span>Pao frances</span><strong>+12</strong></div>
+              <div class="phone-tile"><span>Bolo caseiro</span><strong>+6</strong></div>
+              <div class="phone-tile"><span>Cafe combo</span><strong>+9</strong></div>
+            </div>
+          </article>
+
+          <article class="solution">
+            <div>
+              <span class="solution-tag">Pedidos</span>
+              <h3>Sistema de pedido digital</h3>
+              <p>Substitui o caderninho por um sistema integrado para pedidos do iFood, balcão, tablet e atendimento nas mesas.</p>
+              <ul>
+                <li>Pedidos em uma fila organizada</li>
+                <li>Status de preparo visivel para a equipe</li>
+                <li>Historico para conferencia e relatorios</li>
+              </ul>
+            </div>
+            <div class="phone" aria-label="Previa de pedidos no tablet">
+              <div class="phone-line"></div>
+              <div class="phone-tile"><span>iFood</span><strong>8</strong></div>
+              <div class="phone-tile"><span>Balcao</span><strong>14</strong></div>
+              <div class="phone-tile"><span>Mesas</span><strong>5</strong></div>
+            </div>
+          </article>
+
+          <article class="solution">
+            <div>
+              <span class="solution-tag">Inteligencia</span>
+              <h3>Sugestao inteligente de produtos</h3>
+              <p>O sistema analisa os pedidos mais frequentes e sugere novos itens, receitas e quantidades de producao para cada periodo.</p>
+              <ul>
+                <li>Indica o que produzir mais em dias de alta demanda</li>
+                <li>Ajuda a criar combos com produtos que combinam</li>
+                <li>Mostra tendencias de consumo por horario</li>
+              </ul>
+            </div>
+            <div class="chart" aria-label="Grafico de itens mais vendidos">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="client-section" id="clientes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Cadastro de clientes com preferencias</h2>
+          <p>Com dados simples, a padaria consegue personalizar ofertas e lembrar o que cada cliente costuma comprar.</p>
+        </div>
+        <div class="client-layout">
+          <div class="client-photo" role="img" aria-label="Atendimento em cafeteria e padaria"></div>
+          <article class="client-box">
+            <h3>Informacoes guardadas no cadastro</h3>
+            <p>O cadastro ajuda a equipe a atender melhor, recuperar clientes e enviar novidades relevantes sem perder o toque humano da padaria.</p>
+            <div class="form-preview" aria-label="Campos do cadastro de clientes">
+              <div class="field">Nome do cliente <span>Maria Oliveira</span></div>
+              <div class="field">Telefone <span>(11) 99999-0000</span></div>
+              <div class="field">Preferencias <span>Pao integral, cafe, bolo simples</span></div>
+              <div class="field">Ultimo pedido <span>Combo cafe da manha</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Resultados esperados</h2>
+          <p>Com a operacao mais conectada, a padaria ganha previsibilidade, controle e uma experiencia de compra mais atual.</p>
+        </div>
+        <div class="results">
+          <article class="result-card">
+            <span class="result-icon" aria-hidden="true">-</span>
+            <h3>Menos desperdicio</h3>
+            <p>Producao ajustada ao consumo real dos clientes.</p>
+          </article>
+          <article class="result-card">
+            <span class="result-icon" aria-hidden="true">+</span>
+            <h3>Mais vendas</h3>
+            <p>Novos canais de compra e ofertas mais bem direcionadas.</p>
+          </article>
+          <article class="result-card">
+            <span class="result-icon" aria-hidden="true">#</span>
+            <h3>Controle de estoque</h3>
+            <p>Melhor acompanhamento dos produtos vendidos e produzidos.</p>
+          </article>
+          <article class="result-card">
+            <span class="result-icon" aria-hidden="true">*</span>
+            <h3>Clientes satisfeitos</h3>
+            <p>Atendimento mais rapido, organizado e personalizado.</p>
+          </article>
+          <article class="result-card">
+            <span class="result-icon" aria-hidden="true">></span>
+            <h3>Padaria adaptada</h3>
+            <p>Modelo alinhado ao novo comportamento do consumidor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-inner">
+          <div>
+            <h2>Uma padaria tradicional com gestao de futuro.</h2>
+            <p>O objetivo nao e trocar o atendimento humano por tecnologia, mas dar ferramentas para vender mais, errar menos e encantar o cliente.</p>
+          </div>
+          <a class="button" href="#inicio">Voltar ao topo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>Padaria Moderna</span>
+      <span>Delivery, pedidos digitais, inteligencia de producao e cadastro de clientes.</span>
+    </div>
+  </footer>
+</body>
+</html>
